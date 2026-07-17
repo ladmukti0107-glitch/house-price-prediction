@@ -1,0 +1,32 @@
+{% extends 'predictor/base.html' %}
+{% block title %}Predicted Price{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card p-4 text-center">
+            <h4 class="text-muted"><i class="fa-solid fa-house-circle-check"></i> Estimated House Price</h4>
+            <div class="price-display my-3">Rs. {{ history.predicted_price|floatformat:2 }}</div>
+            <p class="text-muted">Predicted on {{ history.created_at }}</p>
+
+            <hr>
+            <h5 class="text-start mt-3">Input Summary</h5>
+            <table class="table table-striped text-start">
+                <tbody>
+                    <tr><th>Area</th><td>{{ history.area }} sqft</td></tr>
+                    <tr><th>Bedrooms (BHK)</th><td>{{ history.bhk }}</td></tr>
+                    <tr><th>Bathrooms</th><td>{{ history.bathrooms }}</td></tr>
+                    <tr><th>Floors</th><td>{{ history.floors }}</td></tr>
+                    <tr><th>Parking</th><td>{{ history.parking|yesno:"Yes,No" }}</td></tr>
+                    <tr><th>House Age</th><td>{{ history.house_age }} years</td></tr>
+                    <tr><th>Location</th><td>{{ history.location }}</td></tr>
+                    <tr><th>Furnishing</th><td>{{ history.furnishing }}</td></tr>
+                </tbody>
+            </table>
+
+            <a href="{% url 'predict_form' %}" class="btn btn-primary btn-lg mt-3">
+                <i class="fa-solid fa-rotate"></i> Predict Another House
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

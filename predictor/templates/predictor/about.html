@@ -1,0 +1,27 @@
+{% extends 'predictor/base.html' %}
+{% block title %}About - House Price Prediction{% endblock %}
+{% block content %}
+<div class="card p-4">
+    <h2><i class="fa-solid fa-circle-info"></i> About This Project</h2>
+    <p class="mt-3">
+        The <strong>House Price Prediction System</strong> is a web application built with Django that
+        uses a Machine Learning model to estimate the market price of a house based on details such as
+        area, number of bedrooms, bathrooms, floors, parking availability, house age, location, and
+        furnishing status.
+    </p>
+    <h5 class="mt-4">How It Works</h5>
+    <ol>
+        <li>User submits house details through a form.</li>
+        <li>Inputs are preprocessed (encoding &amp; scaling) to match the training pipeline.</li>
+        <li>A trained Linear Regression model predicts the estimated price.</li>
+        <li>The result is displayed along with a summary and saved to prediction history.</li>
+    </ol>
+    <h5 class="mt-4">Technology Stack</h5>
+    <ul>
+        <li>Python, Django</li>
+        <li>scikit-learn, Pandas, NumPy, Joblib</li>
+        <li>HTML, CSS, Bootstrap, JavaScript</li>
+        <li>MySQL / SQLite Database</li>
+    </ul>
+</div>
+{% endblock %}

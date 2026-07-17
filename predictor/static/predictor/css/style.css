@@ -1,0 +1,63 @@
+body {
+    background: #f4f6f9;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #1f2937;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #0f172a, #1e3a8a);
+}
+
+.navbar-brand, .nav-link {
+    color: #f1f5f9 !important;
+}
+
+.nav-link:hover {
+    color: #93c5fd !important;
+}
+
+.hero {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    border-radius: 16px;
+    padding: 60px 40px;
+    margin-bottom: 30px;
+}
+
+.card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.feature-icon {
+    font-size: 2rem;
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.price-display {
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+footer {
+    background: #0f172a;
+    color: #cbd5e1;
+}
+
+.table thead {
+    background-color: #1e3a8a;
+    color: white;
+}

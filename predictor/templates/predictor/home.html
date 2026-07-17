@@ -1,0 +1,35 @@
+{% extends 'predictor/base.html' %}
+{% block title %}Home - House Price Prediction{% endblock %}
+{% block content %}
+<div class="hero text-center">
+    <h1 class="display-5 fw-bold"><i class="fa-solid fa-house-chimney"></i> House Price Prediction System</h1>
+    <p class="lead mt-3">Get an instant, data-driven estimate of your house's market value using Machine Learning.</p>
+    <a href="{% url 'predict_form' %}" class="btn btn-light btn-lg mt-3 fw-semibold">
+        <i class="fa-solid fa-calculator"></i> Predict Price Now
+    </a>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card p-4 text-center h-100">
+            <div class="feature-icon"><i class="fa-solid fa-list-check"></i></div>
+            <h5>Enter House Details</h5>
+            <p class="text-muted mb-0">Provide area, BHK, bathrooms, location and more.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 text-center h-100">
+            <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+            <h5>ML-Powered Prediction</h5>
+            <p class="text-muted mb-0">A trained Linear Regression model estimates the price.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 text-center h-100">
+            <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h5>Track History</h5>
+            <p class="text-muted mb-0">View all your past predictions in one place.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

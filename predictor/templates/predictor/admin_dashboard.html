@@ -1,0 +1,57 @@
+{% extends 'predictor/base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="fa-solid fa-gauge"></i> Admin Dashboard</h3>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card p-4">
+            <h5>Upload Dataset</h5>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ upload_form.file }}
+                <button type="submit" class="btn btn-primary w-100 mt-3">
+                    <i class="fa-solid fa-upload"></i> Upload
+                </button>
+            </form>
+            <a href="{% url 'retrain_model' %}" class="btn btn-outline-primary w-100 mt-3">
+                <i class="fa-solid fa-rotate"></i> Retrain Model
+            </a>
+
+            <h6 class="mt-4">Uploaded Datasets</h6>
+            <ul class="list-group">
+                {% for d in datasets %}
+                <li class="list-group-item">{{ d.file.name }} - {{ d.uploaded_at }}</li>
+                {% empty %}
+                <li class="list-group-item text-muted">No datasets uploaded.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card p-4">
+            <h5>Recent Predictions</h5>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover">
+                    <thead>
+                        <tr><th>Location</th><th>Area</th><th>Price</th><th>Date</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for p in predictions %}
+                        <tr>
+                            <td>{{ p.location }}</td>
+                            <td>{{ p.area }}</td>
+                            <td>Rs. {{ p.predicted_price|floatformat:2 }}</td>
+                            <td>{{ p.created_at }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-muted text-center">No predictions yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'predictor/base.html' %}
+{% block title %}Predict Price{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h3 class="mb-4"><i class="fa-solid fa-calculator"></i> House Price Prediction Form</h3>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.area.label }}</label>
+                        {{ form.area }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.bhk.label }}</label>
+                        {{ form.bhk }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.bathrooms.label }}</label>
+                        {{ form.bathrooms }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.floors.label }}</label>
+                        {{ form.floors }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.parking.label }}</label>
+                        {{ form.parking }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.house_age.label }}</label>
+                        {{ form.house_age }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.location.label }}</label>
+                        {{ form.location }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.furnishing.label }}</label>
+                        {{ form.furnishing }}
+                    </div>
+                </div>
+                {% if form.errors %}
+                <div class="alert alert-danger mt-3">Please correct the errors below.</div>
+                {% endif %}
+                <button type="submit" class="btn btn-primary btn-lg mt-4 w-100">
+                    <i class="fa-solid fa-magnifying-glass-dollar"></i> Predict Price
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
